@@ -1,0 +1,82 @@
+[
+    {
+        "namespace": "fileIO",
+        "functions": [
+            {
+                "name": "pickFile",
+                "type": "function",
+                "parameters": [],
+                "async": true
+            },
+            {
+                "name": "pickFolder",
+                "type": "function",
+                "parameters": [],
+                "async": true
+            },
+            {
+                "name": "writeSieve",
+                "type": "function",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "type": "string"
+                    },
+                    {
+                        "name": "content",
+                        "type": "string"
+                    }
+                ],
+                "async": true
+            },
+            {
+                "name": "fileExists",
+                "type": "function",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "type": "string"
+                    }
+                ],
+                "async": true
+            },
+            {
+                "name": "readSieve",
+                "type": "function",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "type": "string"
+                    }
+                ],
+                "async": true
+            },
+            {
+                "name": "writeJSON",
+                "type": "function",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "type": "string"
+                    },
+                    {
+                        "name": "content",
+                        "type": "string"
+                    }
+                ],
+                "async": true
+            },
+            {
+                "name": "readJSON",
+                "type": "function",
+                "parameters": [
+                    {
+                        "name": "path",
+                        "type": "string"
+                    }
+                ],
+                "async": true
+            }
+        ]
+    }
+]

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Configure Sieve Trigger</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            margin: 0;
+            padding: 20px;
+            width: 100%;
+            max-width: 600px;
+            box-sizing: border-box;
+            border-radius: 8px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #1877f2;
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            color: #4b4f56;
+        }
+
+        select,
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background-color: #f5f6f7;
+            transition: border-color .15s ease-in-out;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: filter 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #1877f2;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background-color: #e4e6eb;
+            color: #050505;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            background-color: #e4e6eb;
+            border: 1px solid #ccd0d5;
+            color: #050505;
+            border-radius: 4px;
+            cursor: pointer;
+            flex: none;
+        }
+
+        .btn-small:hover,
+        .btn:hover {
+            filter: brightness(0.9);
+        }
+
+        .add-new {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .source-selector {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 6px;
+            border: 1px solid #dddfe2;
+        }
+
+        .source-selector select {
+            margin-bottom: 0;
+            padding: 8px;
+            max-width: 100%;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Add Sieve Trigger</h2>
+
+    <div id="source-container" class="source-selector" style="display: none;">
+        <label for="header-source">Select Source:</label>
+        <select id="header-source">
+            <!-- Populated via JS -->
+        </select>
+    </div>
+
+    <label for="trigger-text">Trigger Text (Edit if needed):</label>
+    <textarea id="trigger-text" placeholder="Text to block..."></textarea>
+
+    <div id="quick-actions-container" class="quick-actions" style="display: none;">
+        <button id="btn-extract-email" class="btn-small" style="display: none;">Use Email</button>
+        <button id="btn-extract-domain" class="btn-small" style="display: none;">Use Domain</button>
+        <button id="btn-reset-text" class="btn-small">Reset</button>
+    </div>
+
+    <label for="reject-select">Reject Message:</label>
+    <select id="reject-select">
+        <option value="new">-- Add New Message --</option>
+    </select>
+
+    <div id="new-message-container" class="add-new">
+        <label for="new-reject-message">New Message:</label>
+        <input type="text" id="new-reject-message" placeholder="Type your custom reject message...">
+    </div>
+
+    <div class="btn-container">
+        <button id="cancel-btn" class="btn btn-secondary">Cancel</button>
+        <button id="save-btn" class="btn btn-primary">Save Trigger</button>
+    </div>
+
+    <script src="trigger_popup.js"></script>
+</body>
+
+</html>

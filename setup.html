@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Sieve Trigger Setup</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-confirm {
+            background-color: #27ae60;
+        }
+
+        .btn-cancel {
+            background-color: #e74c3c;
+        }
+
+        .btn:hover {
+            filter: brightness(0.9);
+        }
+
+        .btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .path-display {
+            background: #fff;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .choice-container {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #f1c40f;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .btn-group {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Welcome to Sieve Trigger</h1>
+    <p>Please select a <strong>folder</strong> where you want to keep your Sieve script file.</p>
+    <p>A file named <code>rules.sieve</code> will be created or updated in this folder.</p>
+
+    <button id="pick-folder" class="btn">Select Sieve File Folder</button>
+    <button id="refresh-menu" style="margin-left: 10px; font-size: 12px; opacity: 0.7;">Refresh Header Menu</button>
+
+    <div id="file-conflict" class="choice-container">
+        <p><strong>Warning:</strong> A <code>rules.sieve</code> file already exists in this folder.</p>
+        <p>What would you like to do?</p>
+        <div class="btn-group">
+            <button id="btn-use-existing" class="btn btn-confirm">Use Existing File</button>
+            <button id="btn-overwrite" class="btn btn-cancel">Overwrite with New</button>
+        </div>
+    </div>
+
+    <div id="path-info" style="display:none; margin-top: 20px;">
+        <p>Current configuration:</p>
+        <div id="file-path" class="path-display"></div>
+        <p class="success" id="success-msg">Setup complete! You can now close this tab.</p>
+    </div>
+
+    <script src="setup.js"></script>
+</body>
+
+</html>
