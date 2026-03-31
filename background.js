@@ -6,6 +6,13 @@ const DEFAULT_REJECT_MESSAGES = [
 
 messenger.runtime.onInstalled.addListener(async (details) => {
     if (details.reason === "install") {
+        messenger.tabs.create({ url: "setup.html" });
+    }
+});
+
+// Run this initialization on every extension startup
+(async () => {
+    try {
         const { rejectMessages, sievePath } = await messenger.storage.local.get(["rejectMessages", "sievePath"]);
 
         // Attempt to load from disk if a path exists
@@ -14,10 +21,10 @@ messenger.runtime.onInstalled.addListener(async (details) => {
         } else if (!rejectMessages) {
             await messenger.storage.local.set({ rejectMessages: DEFAULT_REJECT_MESSAGES });
         }
-
-        messenger.tabs.create({ url: "setup.html" });
+    } catch (e) {
+        console.error("[SieveTrigger] Startup initialization error:", e);
     }
-});
+})();
 
 // Listener for runtime messages to handle Sieve updates OR initial load requests
 messenger.runtime.onMessage.addListener(async (message) => {
@@ -169,10 +176,14 @@ async function updateSieveFile() {
                 newBlock += '\n';
             }
 
+            // Escape double quotes and backslashes for Sieve string syntax
+            const escapedText = latestTrigger.text.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+            const escapedMsg = latestTrigger.rejectMessage.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+
             newBlock += `# Trigger: ${latestTrigger.text}\n`;
-            newBlock += `if anyof (body :contains "${latestTrigger.text}",\n`;
-            newBlock += `          header :contains ["Subject", "From", "To", "Cc"] "${latestTrigger.text}") {\n`;
-            newBlock += `    reject "${latestTrigger.rejectMessage}";\n`;
+            newBlock += `if anyof (body :contains "${escapedText}",\n`;
+            newBlock += `          header :contains ["Subject", "From", "To", "Cc"] "${escapedText}") {\n`;
+            newBlock += `    reject "${escapedMsg}";\n`;
             newBlock += `    stop;\n`;
             newBlock += `}\n`;
 

@@ -43,12 +43,30 @@ document.addEventListener("DOMContentLoaded", async () => {
         const emailMatch = currentOriginalText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
         if (emailMatch) {
             detectedEmail = emailMatch[0];
-            detectedDomain = detectedEmail.split("@")[1];
-        } else {
-            const domainMatch = currentOriginalText.match(/(?:https?:\/\/)?(?:www\.)?([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/);
-            if (domainMatch) {
-                detectedDomain = domainMatch[1];
+        }
+
+        try {
+            if (/^https?:\/\//i.test(currentOriginalText)) {
+                let url = new URL(currentOriginalText);
+                detectedDomain = url.hostname;
+                if (detectedDomain.startsWith("www.")) {
+                    detectedDomain = detectedDomain.substring(4);
+                }
+            } else {
+                const baseStr = currentOriginalText.split(/[/?]/)[0];
+                if (baseStr.includes("@")) {
+                    detectedDomain = baseStr.split("@")[1];
+                } else {
+                    const domainMatch = baseStr.match(/(?:www\.)?([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/);
+                    if (domainMatch) {
+                        detectedDomain = domainMatch[1];
+                    }
+                }
             }
+        } catch (e) {}
+
+        if (!detectedDomain && detectedEmail) {
+            detectedDomain = detectedEmail.split("@")[1];
         }
 
         if (detectedEmail || detectedDomain) {
